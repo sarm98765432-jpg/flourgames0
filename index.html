@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Flour Casino</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- HEADER -->
+  <header>
+    <h1>🎰 FLOUR</h1>
+    <div id="userPanel">
+      <span id="balance">Баланс: 0</span>
+      <button onclick="logout()">Выйти</button>
+    </div>
+  </header>
+
+  <!-- AUTH -->
+  <div id="auth">
+    <h2>Вход / Регистрация</h2>
+    <input id="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Пароль">
+    <button onclick="register()">Регистрация</button>
+    <button onclick="login()">Войти</button>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main" style="display:none;">
+
+    <nav>
+      <button onclick="showPage('games')">🎮 Игры</button>
+      <button onclick="showPage('profile')">👤 Профиль</button>
+    </nav>
+
+    <div id="games" class="page">
+      <h2>Игры</h2>
+      <button onclick="playCrash()">🚀 Crash</button>
+      <button onclick="playCoin()">🪙 Coinflip</button>
+      <div id="result"></div>
+    </div>
+
+    <div id="profile" class="page" style="display:none;">
+      <h2>Профиль</h2>
+      <p id="userEmail"></p>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+
+<script src="firebase.js"></script>
+<script src="app.js"></script>
+<script src="games/crash.js"></script>
+<script src="games/coinflip.js"></script>
+
+</body>
+</html>
